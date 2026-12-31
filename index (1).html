@@ -49,7 +49,7 @@
     const IDLE = 'Balance_Idle';
     const TWIRL = 'Rampanau_Twirl_360';
     const MOVE_SPEED = 3;       // Scene units per second. Increase for faster walking.
-    const MAX_DISTANCE = 1.25;     // Max radius from starting position. Keeps boy near target.
+    const MAX_DISTANCE = 20;     // Max radius from starting position. Keeps boy near target.
     const FORWARD_OFFSET = 0;     // Set to Math.PI if model faces backwards.
     // =========================================
 
@@ -213,9 +213,7 @@
         const dx = sx*c + sz*s, dz = -sx*s + sz*c;
         const old = await api.getPosition(model);
         let x = old[0] + dx*speed*dt;
-        let z = old[2] + dz*speed*dt;
-          x = home[0] + (x-home[0])*t;
-          z = home[2] + (z-home[2])*t;
+	let z = old[2] + dz*speed*dt;
         }
         await api.setPosition(model, x, home[1], z);
         const heading = baseYaw + Math.atan2(sx,sz) + FORWARD_OFFSET;
