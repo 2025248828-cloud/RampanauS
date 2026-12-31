@@ -214,9 +214,6 @@
         const old = await api.getPosition(model);
         let x = old[0] + dx*speed*dt;
         let z = old[2] + dz*speed*dt;
-        const distance = Math.hypot(x-home[0], z-home[2]);
-        if (distance > MAX_DISTANCE) {
-          const t = MAX_DISTANCE / distance;
           x = home[0] + (x-home[0])*t;
           z = home[2] + (z-home[2])*t;
         }
