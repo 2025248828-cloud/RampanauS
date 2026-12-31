@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rampanau • Sabah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#103f3b;color:#143e38;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;font-weight:800;color:inherit;touch-action:manipulation;border:0;background:#fff4d9;padding:13px 19px;border-radius:40px}button:active{transform:translateY(2px)}button:disabled{opacity:.5}button:focus-visible{outline:4px solid #ec6c39}main{position:relative;background:#fff3d7;margin:auto;max-width:540px;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center}header{padding:clamp(18px,4vh,44px) 0 0;z-index:1}small{font-size:11px;letter-spacing:3px;font-weight:850}h1{font:bold clamp(42px,12vw,66px)/1 Georgia;margin:7px 0 0;letter-spacing:-.055em;color:#154c41}#art{width:100%;background:linear-gradient(to top,#105446 0 4%,transparent 4%);flex:1;min-height:300px;position:relative}#art svg{position:absolute;inset:0;width:100%;height:100%}footer{background:#105446;width:100%;color:#fff5da;padding:12px 8% max(26px,env(safe-area-inset-bottom));display:grid;gap:13px}footer button{color:#113e36}footer div{display:flex;gap:10px}footer div button{flex:1;background:#216859;color:#fff7df;font-size:15px;padding:14px 5px}.cta{background:#ffca54;box-shadow:0 4px #cf763d;font-size:18px;padding:16px;width:100%}dialog{border:0;border-radius:26px;background:#fff3d7;color:inherit;width:min(92%,410px);padding:26px;max-height:88dvh}dialog::backdrop{background:#092e2cc9}h2{font:700 32px/1.06 Georgia;margin:12px 0}p{line-height:1.48}dialog small{color:#a44025}dialog button{background:#175644;color:white;width:100%;margin-top:8px}dialog .cta{color:#153e36}#practice{padding:16px 14px;justify-content:center;gap:10px}nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}nav button{background:#135244;color:#fff5dd;font-size:14px;padding:11px 15px}canvas{width:min(100%,54dvh);touch-action:none;border-radius:20px;background:#164f44}#practice p{font-size:14px;margin:0}#pad{display:grid;grid-template-columns:repeat(3,56px);gap:5px}#pad button{background:#ffca54;padding:10px;font-size:21px;touch-action:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+[hidden]{display:none!important}
+</style><style>
+    body.ar { margin:0; height:100%; overflow:hidden; background:#152223; font-family:system-ui,Arial,sans-serif; }
+    #kivicubeScene { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    #status { position:absolute; z-index:10; left:50%; top:max(65px,env(safe-area-inset-top)); transform:translateX(-50%);
+              max-width:85%; padding:9px 13px; border-radius:15px; background:#172324cf; color:white;
+              font-size:12px; text-align:center; pointer-events:none; }
+    #controls { position:absolute; z-index:5; pointer-events:none; left:0; right:0;
+                bottom:max(22px,env(safe-area-inset-bottom)); display:flex;
+                justify-content:space-between; align-items:flex-end; padding:0 26px; }
+    #stick { touch-action:none; position:relative; height:86px; width:86px; border-radius:50%;
+             box-sizing:border-box; border:2px solid #f7e6b3a6; background:#155347df;
+             box-shadow:0 4px 20px #0006; pointer-events:auto; user-select:none; }
+    #thumb { position:absolute; left:50%; top:50%; height:50px; width:50px; border-radius:50%;
+             background:linear-gradient(145deg,#f6e3a4,#c7923d); border:3px solid #fff8;
+             box-shadow:0 3px 12px #0007; transform:translate(-50%,-50%); pointer-events:none; }
+    #twirl { pointer-events:auto; border:2px solid #ffe7a7; border-radius:50%; height:86px; width:86px;
+             background:#bd4529; color:white; font-weight:800; font-size:15px; letter-spacing:.4px;
+             box-shadow:0 4px 16px #0007; touch-action:manipulation; }
+    #twirl:active { transform:scale(.95); }
+    #note { position:absolute; bottom:8px; left:0; right:0; color:#fff9;
+            text-align:center; font-size:11px; pointer-events:none; }
+   #arbox nav{position:absolute;top:9px;z-index:15;padding:0 12px}#arbox nav button{background:#fff3d7;color:#154c41}#arbox b{background:#154c41;color:white;border-radius:20px;padding:10px;font-size:13px}#arbox #status{max-width:90%;width:max-content}#art svg{background:#fff3d7}@media(min-aspect-ratio: 4/5){#art{min-height:440px}}header{margin-top:auto;padding-top:5dvh}#art{flex:none;height:min(118vw,630px,max(min(100vw,540px),56dvh));min-height:0}footer{flex:1;align-content:center;max-height:240px}#menu{justify-content:flex-end}#menu footer{min-height:155px}#menu{background:linear-gradient(#fff3d7 80%,#105446 80%)}@media(max-height:520px){#art{height:min(100vw,540px)}header{margin-top:0}} </style></head><body>
+<main id="menu"><header><small>TRADITIONAL GAMES OF SABAH</small><h1>Rampanau</h1><p style="margin:12px 0 0;font-size:17px">Find your balance on bamboo stilts.</p></header>
+<div id="art"><svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="frond" fill="#0e5345"><path d="M0 0Q-12-79 35-145Q31-84 0 0M0 0Q6-70 66-87Q45-43 0 0M0 0Q-41-30-40-97Q-9-74 0 0"/><path d="M0 0L27-120" stroke="#46885d" stroke-width="2"/></g>
+<g id="pole"><path d="M0 0V275" stroke="#784128" stroke-width="10" stroke-linecap="round"/><path d="M-1 0V272" stroke="#edab41" stroke-width="6" stroke-linecap="round"/><path d="M-5 25H5M-5 83H5M-5 143H5M-5 202H5M-5 255H5" stroke="#9b572d" stroke-width="4"/></g>
+<pattern id="trim" width="24" height="12" patternUnits="userSpaceOnUse"><path fill="#ffc655" d="M0 6L6 0 12 6 6 12ZM12 6L18 0 24 6 18 12Z"/></pattern>
+</defs>
+<rect width="420" height="420" fill="#fff3d7"/><circle cx="212" cy="180" r="139" fill="#ffca59"/>
+<path fill="#ffad4d" d="M74 183H351A139 139 0 0 1 74 183"/>
+<path fill="#fff3d7" d="M35 130q7-14 25-12q23-36 49-3q20-2 27 15ZM278 102q9-15 24-11q22-37 51-1q14-3 24 12Z"/>
+<path fill="#76afa0" d="M0 236L75 185 104 194 162 123 182 158 245 174 280 138 300 165 320 157 389 220 420 205V390H0Z"/>
+<path fill="#458f80" d="M162 123L147 184 124 195 96 238 0 265 0 236 75 185 104 194ZM280 138L273 198 251 234 217 212Z"/>
+<path fill="#277565" d="M0 214Q55 235 102 254Q220 295 420 185V390H0Z"/>
+<path fill="#92b956" d="M0 248Q130 230 268 285L420 248V420H0Z"/>
+<path fill="#f6d481" d="M0 356Q70 293 237 304Q397 307 420 337V420H0Z"/>
+<path fill="#de9d4e" d="M0 380Q179 321 420 364V420H0Z"/>
+<ellipse cx="213" cy="345" rx="93" ry="10" fill="#b7793b"/>
+<g stroke="#184d42" stroke-width="3" fill="none" stroke-linecap="round"><path d="M66 77q10-1 15 8q2-10 13-11M325 53q8-1 12 7q3-8 11-9"/></g>
+<g id="player">
+<path stroke="#27363a" stroke-width="28" d="M200 194L177 242 164 266M219 195L256 218 260 261" fill="none" stroke-linejoin="round"/>
+<path d="M152 271h31m63-6h31" stroke="#713923" stroke-width="9" stroke-linecap="round"/>
+<path d="M157 267h26m68-6h24" stroke="#e19459" stroke-width="10" stroke-linecap="round"/>
+<path d="M188 138L147 169 139 130M232 137L268 164 288 120" fill="none" stroke="#b65d39" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#1c3739" d="M178 121L202 113 230 115 254 142 234 160 232 187 243 207 214 215 205 202 198 216 165 209 180 177 178 156 162 163 153 141Z"/>
+<path d="M178 125L206 165 232 119M178 179H231" stroke="#e95031" stroke-width="10" fill="none"/><path d="M178 125L206 165 232 119" stroke="#ffc451" stroke-width="3" fill="none"/>
+<path fill="url(#trim)" d="M175 180H234V192H175Z"/>
+<use href="#pole" transform="translate(135 72) rotate(-4)"/><use href="#pole" transform="translate(294 64) rotate(3)"/>
+<path d="M134 126l8 1m-8 7h8m143-14h10m-10 7h9" stroke="#ef9b62" stroke-width="7" stroke-linecap="round"/>
+<circle cx="204" cy="88" r="43" fill="#242f32"/><ellipse cx="214" cy="93" rx="34" ry="35" fill="#e99458"/><circle cx="181" cy="101" r="10" fill="#d47746"/>
+<path fill="#232f30" d="M175 101Q149 57 195 44Q238 35 251 77L237 72 240 80 206 67 189 88 187 105Z"/>
+<path d="M164 79Q203 52 246 68L241 54Q196 38 162 67Z" fill="#c83e26"/><path d="M165 69Q202 45 243 60" fill="none" stroke="#ffc451" stroke-width="4"/>
+<g fill="#302c2c"><ellipse cx="210" cy="91" rx="3.5" ry="5"/><ellipse cx="236" cy="89" rx="3.5" ry="5"/></g>
+<path d="M211 105Q224 109 234 102Q226 121 211 105" fill="#fff6dc"/><ellipse cx="201" cy="101" rx="6" ry="3" fill="#d86842"/>
+</g>
+<use href="#frond" transform="translate(29 342) rotate(-5)"/><use href="#frond" transform="translate(400 343) scale(-1.1 1.1)"/>
+<path d="M0 306Q46 303 76 346Q96 328 138 370Q234 407 317 350Q344 325 363 337Q392 296 420 307V420H0Z" fill="#105446"/>
+<use href="#frond" transform="translate(84 399) rotate(-28) scale(.65)" fill="#163"/><path d="M0 352Q74 367 87 417M420 347Q369 365 338 410" fill="none" stroke="#52935a" stroke-width="12"/>
+</svg></div>
+<footer><button class="cta" id="ar">Play in AR &nbsp; →</button><div><button id="train">Practice maze</button><button id="learn">About Rampanau</button></div></footer></main>
+<main id="practice" hidden><nav><button onclick="location.reload()">← Menu</button><b id="score"></b><button onclick="start()">Restart</button></nav><h2>Stilt trail</h2><canvas width="810" height="810" aria-label="Collect three gold diamonds, then reach the red flag"></canvas><p>Collect all three diamonds, then reach the flag.</p><div id="pad"><button>↑</button><button>←</button><button>↓</button><button>→</button></div><p>Tap the arrows, swipe or use your keyboard.</p></main>
+<dialog id="info"><small>SABAH • MALAYSIA</small><h2>Walking tall</h2><p>Rampanau is a traditional stilt game played by Dusun communities in Sabah.</p><p><b>Two bamboo poles</b> each have a footrest. Players hold the poles and stand on the rests, lifting each hand and foot together on the same side.</p><p><b>Balance and rhythm</b> help players cross an open space or race one another. In this digital version, the maze adds a new challenge.</p><button onclick="this.parentElement.close()">Back to menu</button></dialog>
+<dialog id="intro"><small>RAMPANAU AR</small><h2>Ready to balance?</h2><p>Have your Rampanau card ready. Allow camera access, then keep the card in view.</p><p>Use the joystick to walk 3 scene units, then return to your starting spot. Try TWIRL along the way.</p><button class="cta" onclick="openAR()">Scan card →</button><button onclick="this.parentElement.close()">Back</button></dialog>
+<dialog id="won"><small>TRAIL COMPLETE</small><h2>Well balanced!</h2><p id="result"></p><p>In Rampanau, each bamboo pole has a footrest. Moving your hand and foot together helps you balance.</p><button class="cta" onclick="location.reload()">Play again</button><button onclick="mainMenu()">Main menu</button></dialog>
+<script>
+const $=s=>document.getElementById(s),url=new URL(location.href),isAR=url.searchParams.has('ar')||url.searchParams.has('editWalls');
+function mainMenu(){url.searchParams.delete('ar');url.searchParams.delete('editWalls');location.replace(url.href)}
+function openAR(){url.searchParams.set('ar','1');location.assign(url.href)}
+$('ar').onclick=()=>$('intro').showModal();$('learn').onclick=()=>$('info').showModal();
+const maze=['#########','#S..#..*#','###.#.#.#','#*..#.#.#','#.###.#.#','#...*.#.#','#.#####.#','#......F#','#########'];
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),dirs=[[0,-1],[-1,0],[0,1],[1,0]];
+let x,y,steps,stars,swipe;
+function start(){$('menu').hidden=true;$('practice').hidden=false;x=y=1;steps=0;stars=new Set(['7,1','1,3','4,5']);draw()}
+$('train').onclick=start;
+function draw(){
+$('score').textContent='◆ '+(3-stars.size)+' / 3';
+for(let j=0;j<9;j++)for(let i=0;i<9;i++){
+g.save();g.translate(i*90,j*90);g.fillStyle=maze[j][i]=='#'?'#165647':'#f9e3ae';g.fillRect(0,0,90,90);
+if(maze[j][i]=='#'){g.fillStyle='#257561';g.beginPath();g.roundRect(4,3,82,76,14);g.fill()}
+if(stars.has([i,j].join())){g.fillStyle='#f5ac1c';g.strokeStyle='#ad5026';g.lineWidth=5;g.beginPath();g.moveTo(45,15);g.lineTo(68,45);g.lineTo(45,75);g.lineTo(22,45);g.closePath();g.fill();g.stroke()}
+if(maze[j][i]=='F'){g.fillStyle='#254039';g.fillRect(24,14,6,65);g.fillStyle='#dc4728';g.fillRect(30,14,42,29)}
+g.restore()}
+g.save();g.translate(x*90+45,y*90+43);g.rotate(steps%2?.06:-.06);g.fillStyle='#743d23';for(let k of [-27,21])g.fillRect(k,-26,6,64);g.fillStyle='#192f32';g.fillRect(-19,-5,38,31);g.fillRect(-26,1,52,8);g.beginPath();g.arc(0,-16,21,0,7);g.fill();g.fillStyle='#ec9966';g.beginPath();g.arc(0,-12,16,0,7);g.fill();g.fillStyle='#172e32';for(let k of [-8,5])g.fillRect(k,-14,4,5);g.fillStyle='#df522d';g.fillRect(-21,-28,42,7);g.fillRect(-19,15,38,6);g.restore()
+}
+function step(i){if($('practice').hidden||$('won').open||i<0)return;let [a,b]=dirs[i];if(maze[y+b][x+a]=='#')return;x+=a;y+=b;steps++;stars.delete([x,y].join());draw();if(!stars.size&&maze[y][x]=='F'){$('result').textContent='All 3 diamonds collected in '+steps+' steps.';$('won').querySelector('.cta').onclick=()=>{$('won').close();start()};$('won').showModal()}}
+document.querySelectorAll('#pad button').forEach((b,i)=>b.onclick=()=>step(i));
+onkeydown=e=>{const i=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].indexOf(e.key);if(i>=0&&!$('practice').hidden){e.preventDefault();step(i)}};
+cv.onpointerdown=e=>{swipe=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=e=>{if(!swipe)return;let a=e.clientX-swipe[0],b=e.clientY-swipe[1];if(Math.max(Math.abs(a),Math.abs(b))>10)step(Math.abs(a)>Math.abs(b)?a>0?3:1:b>0?2:0);swipe=null};
+if(isAR){$('menu').hidden=true;document.write('<script src="https://www.kivicube.com/lib/iframe-plugin.js"><\/script>')}
+</script>
+<template id="arTemplate">  <iframe id="kivicubeScene"
+    scene-id="bgn18m3RNSjk1CVOgh2aHoIdPDNQ5Vyl"
+    title="Kivicube Rampanau AR"
+    allow="camera; microphone; autoplay; fullscreen; gyroscope; accelerometer; xr-spatial-tracking">
+  </iframe>
+  <div id="status" role="status">Tap Start and scan your Rampanau card</div>
+  <div id="controls" hidden>
+    <div id="stick" aria-label="Drag to move Rampanau character" role="group">
+      <div id="thumb"></div>
+    </div>
+    <button id="twirl" type="button">TWIRL ↻</button>
+  </div>
+  <div id="note">Drag joystick to walk • Release to balance</div>
+
+<nav><button onclick="mainMenu()">← Menu</button><b id="goal">Walk 0 / 3</b><button onclick="location.reload()">Reset</button></nav></template><div id="arbox"></div>
+<script>
+if(isAR){document.body.className="ar";$("arbox").append($("arTemplate").content.cloneNode(true));
+
+    // ===== CHANGE THESE SETTINGS IF NEEDED =====
+    const MODEL_NAME = 'Rampanau_Player'; // Best: rename the model in Kivicube to this.
+    const WALK = 'Rampanau_Walk_Loop';
+    const IDLE = 'Balance_Idle';
+    const TWIRL = 'Rampanau_Twirl_360';
+    const MOVE_SPEED = 3;       // Scene units per second. Increase for faster walking.
+    const FORWARD_OFFSET = 0;     // Set to Math.PI if model faces backwards.
+    // =========================================
+
+    const iframe = document.getElementById('kivicubeScene');
+    const stick = document.getElementById('stick');
+    const thumb = document.getElementById('thumb');
+    const twirlBtn = document.getElementById('twirl');
+    const statusEl = document.getElementById('status');
+    const axis = { x:0, y:0 };      // y=-1 = joystick pushed up
+    let api = null, model = null, home = null, initialRotation = null;
+    let preparing = false, spinning = false, spinCount = 0;
+    let currentClip = '', wantedClip = IDLE, switching = false;
+    let hasTwirl = false, busy = false, previousTick = performance.now();
+
+    // Horizontal X/Z plane. Each segment is [x1,z1,x2,z2,halfThickness].
+    const PLAYER_RADIUS = 0.045;
+    const MANUAL_WALLS = [];
+    const params = new URLSearchParams(location.search);
+    const editing = params.get('editWalls') === '1';
+    const mapped = MANUAL_WALLS.slice();
+    const detected = [];
+    let scanId = 0, travelled=0, done=false, lastPos;
+    function progress(p){
+      if(editing||done)return;
+      if(lastPos) travelled+=Math.min(.24,Math.hypot(lastPos[0]-p[0],lastPos[2]-p[2]));
+      lastPos=p.slice();
+      const distance=Math.hypot(p[0]-home[0],p[2]-home[2]);
+      $('goal').textContent=travelled<3?'Walk '+travelled.toFixed(1)+' / 3':'Return • '+distance.toFixed(1);
+      if(travelled>=3 && distance<=.32){
+        done=true;axis.x=axis.y=0;requestClip(IDLE);
+        $('result').textContent='You walked the trail and returned to your starting spot.';
+        $('won').showModal();
+      }
+    }
+    $('won').addEventListener('cancel',e=>e.preventDefault());
+    setTimeout(()=>{if(!model)status('Still waiting for AR. Check camera access or use Menu for practice.');},18000);
+    
+    function wallDistance(x,z,w) {
+      const [a,b,c,d,h] = w, u=c-a, v=d-b;
+      const t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));
+      return Math.hypot(x-a-u*t,z-b-v*t)-h;
+    }
+    function moveAlongWalls(x,z,dx,dz,walls) {
+      // Short steps prevent a fast joystick movement from skipping thin walls.
+      const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/(PLAYER_RADIUS*.4)));
+      const clear=(a,b)=>walls.every(w=>{
+        const next=wallDistance(a,b,w);
+        return next>=PLAYER_RADIUS || next>wallDistance(x,z,w)+1e-10;
+      });
+      for(let i=0;i<n;i++){
+        const a=x+dx/n, b=z+dz/n;
+        if(clear(a,z)) x=a;
+        if(clear(x,b)) z=b;
+      }
+      return [x,z];
+    }
+    async function scanWalls(){
+      if(!api || editing || mapped.length) return;
+      const id=++scanId;
+      try {
+        const items=await api.getAllObjects();
+        const results=await Promise.allSettled(items.map(async obj=>{
+          const name=await api.getObjectName(obj);
+          if(!/^(?:maze[ _-]?)?(?:wall|dinding|collider)(?:[ ._-]|\d|$)/i.test(name||'')) return;
+          // Use individual centred rectangular walls in the player's coordinate frame.
+          const [pos,size]=await Promise.all([api.getPosition(obj),api.getSize(obj)]);
+          const [x,,z]=pos, [width,,depth]=size;
+          if(![x,z,width,depth].every(Number.isFinite)||Math.min(width,depth)<0||Math.max(width,depth)<=0) return;
+          const h=Math.min(width,depth)/2;
+          const a=Math.max(0,width/2-h), b=Math.max(0,depth/2-h);
+          return [x-a,z-b,x+a,z+b,h];
+        }));
+        if(id!==scanId) return;
+        const valid=results.filter(r=>r.status==='fulfilled' && r.value).map(r=>r.value);
+        detected.splice(0,detected.length,...valid);
+        if(model) status(valid.length ? 'Walk 3 units, then return • '+valid.length+' walls' : 'Walk 3 units, then return • Free movement');
+      } catch(err){ console.warn(err); if(id===scanId) status('Wall scan failed • Free movement'); }
+    }
+    if(editing){
+      const panel=document.createElement('div');
+      panel.style.cssText='position:fixed;z-index:20;top:75px;left:50%;transform:translateX(-50%);width:min(94vw,420px);background:#152223ed;padding:10px;border-radius:12px;color:white;font-size:13px;box-sizing:border-box';
+      panel.innerHTML='<div id="hint">Walk to one end of a wall and tap Mark start.</div><button id="mark">Mark start</button> <button id="undo">Undo</button> <button id="show">Show wall data</button><textarea readonly hidden style="width:98%;height:80px"></textarea>';
+      document.body.appendChild(panel);
+      for(const button of panel.querySelectorAll('button')) button.style.cssText='padding:10px 8px;border:none;border-radius:6px;margin:6px 0;background:#ffe7a7;color:#152223';
+      const hint=panel.querySelector('#hint'), mark=panel.querySelector('#mark'), data=panel.querySelector('textarea');
+      let start=null;
+      function refresh(){
+        mark.textContent=start?'Mark end':'Mark start';
+        hint.textContent=mapped.length+' walls • '+(start?'Walk to the other end and tap Mark end.':'Walk to a wall end and tap Mark start.');
+        data.value='const MANUAL_WALLS = '+JSON.stringify(mapped)+';';
+      }
+      mark.onclick=async()=>{
+        if(!model || !api || !home){hint.textContent='Scan the card first.';return;}
+        mark.disabled=true;
+        try{
+          const [x,,z]=await api.getPosition(model);
+          if(!start) start=[x,z];
+          else if(Math.hypot(x-start[0],z-start[1])<0.001){hint.textContent='Move to the other end first.';return;}
+          else {mapped.push([...start,x,z,0.015]);start=null;}
+          refresh();
+        }catch(e){hint.textContent='Could not read player position.';}
+        finally{mark.disabled=false;}
+      };
+      panel.querySelector('#undo').onclick=()=>{if(start)start=null;else mapped.pop();refresh();};
+      panel.querySelector('#show').onclick=()=>{refresh();data.hidden=false;data.select();};
+    }
+
+    function status(message) { statusEl.textContent = message; console.log('[Rampanau]', message); }
+    function isWalking() { return Math.hypot(axis.x, axis.y) > .08; }
+    function requestClip(name) { wantedClip = name; void updateClip(); }
+
+    async function updateClip() {
+      if (!model || !api || switching) return;
+      switching = true;
+      try {
+        while (wantedClip !== currentClip) {
+          const next = wantedClip;
+          if (currentClip) await api.stopAnimation(model, currentClip);
+          await api.playAnimation(model, {
+            name: next,
+            loop: next !== TWIRL,
+            repeat: next === TWIRL ? 1 : Infinity
+          });
+          currentClip = next;
+        }
+      } catch (error) {
+        console.error('[Rampanau] Animation error', error);
+        status('Animation error: check your model clip names');
+      } finally { switching = false; }
+    }
+
+    async function findRampanauModel() {
+      // Exact name is the most reliable solution.
+      let target = await api.getObject(MODEL_NAME);
+      if (target) return target;
+      // Fallback for objects not yet renamed in the Kivicube editor.
+      const all = await api.getAllObjects();
+      for (const obj of all) {
+        const name = String((await api.getObjectName(obj)) || '');
+        if (/rampanau|stilts|stilt|kid/i.test(name)) {
+          const clips = await api.getAnimationNames(obj).catch(() => null);
+          if (Array.isArray(clips) && clips.includes(WALK)) return obj;
+        }
+      }
+      for (const obj of all) {
+        const clips = await api.getAnimationNames(obj).catch(() => null);
+        if (Array.isArray(clips) && clips.includes(WALK)) return obj;
+      }
+      console.log('[Rampanau] Scene objects found:', await Promise.all(all.map(o => api.getObjectName(o))));
+      return null;
+    }
+
+    async function prepareScene() {
+      if (!api || preparing || model) return;
+      preparing = true;
+      try {
+        const candidate = await findRampanauModel();
+        if (!candidate) { status('Character not found. Rename its scene object Rampanau_Player.'); return; }
+        const clips = await api.getAnimationNames(candidate);
+        if (!clips || !clips.includes(WALK) || !clips.includes(IDLE)) {
+          status('Wrong GLB: need Rampanau_Walk_Loop and Balance_Idle'); return;
+        }
+        home = await api.getPosition(candidate);
+        initialRotation = await api.getRotation(candidate);
+        if(!home||!initialRotation)throw Error('Missing pose');
+        model = candidate;
+        lastPos=home.slice();
+        $('controls').hidden=false;
+        hasTwirl = clips.includes(TWIRL);
+        twirlBtn.disabled = !hasTwirl;
+        twirlBtn.style.opacity = hasTwirl ? '1' : '.45';
+        await api.on('ended', event => {
+          if (event.animationName === TWIRL) finishSpin();
+        }, model).catch(()=>{});
+        requestClip(IDLE);
+        void scanWalls();
+        status(hasTwirl ? 'Ready! Joystick = walk • TWIRL = spin' : 'Ready! Joystick = walk (twirl clip missing)');
+      } catch (err) {
+        console.error('[Rampanau] Initialization error:', err);
+        status('Scene not ready, or its object API is unavailable.');
+      } finally { preparing = false; }
+    }
+
+    // API becomes available in the iframe's `ready` event.
+    iframe.addEventListener('ready', event => {
+      api = event.detail.api;
+      void prepareScene();
+    });
+    // Retry after assets are loaded if `ready` fires early.
+    iframe.addEventListener('loadSceneEnd', () => { void prepareScene(); void scanWalls(); });
+    iframe.addEventListener('sceneStart', () => void prepareScene());
+
+    function applyPointer(event) {
+      const rect = stick.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+      const radius = rect.width * .33;
+      let x = (event.clientX - cx) / radius;
+      let y = (event.clientY - cy) / radius;
+      const length = Math.max(1, Math.hypot(x,y));
+      x /= length; y /= length;
+      axis.x = x; axis.y = y;
+      thumb.style.transform = `translate(-50%,-50%) translate(${x*radius}px,${y*radius}px)`;
+      if (!spinning && model) requestClip(isWalking() ? WALK : IDLE);
+    }
+    let activePointer = null;
+    stick.addEventListener('pointerdown', event => {
+      if (activePointer !== null) return;
+      activePointer = event.pointerId;
+      stick.setPointerCapture(event.pointerId);
+      applyPointer(event);
+    });
+    stick.addEventListener('pointermove', event => {
+      if (event.pointerId === activePointer) applyPointer(event);
+    });
+    function releasePointer(event) {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      axis.x = axis.y = 0;
+      thumb.style.transform = 'translate(-50%,-50%)';
+      if (!spinning) requestClip(IDLE);
+    }
+    stick.addEventListener('pointerup', releasePointer);
+    stick.addEventListener('pointercancel', releasePointer);
+    stick.addEventListener('lostpointercapture', releasePointer);
+
+    function finishSpin() {
+      if (!spinning) return;
+      spinning = false;
+      previousTick = performance.now();
+      requestClip(isWalking() ? WALK : IDLE);
+    }
+    twirlBtn.addEventListener('click', () => {
+      if (!model || !hasTwirl || spinning) return;
+      spinning = true;
+      const thisSpin = ++spinCount;
+      requestClip(TWIRL);
+      // The supplied GLB's 360-degree twirl clip lasts 2.8 seconds.
+      // Fallback if the animation's `ended` callback does not fire.
+      setTimeout(() => {
+        if (spinning && thisSpin === spinCount) finishSpin();
+      }, 3200);
+    });
+
+    // Set position/rotation through the asynchronous Kivicube iframe API.
+    // One request at a time avoids piling up transform commands across the iframe boundary.
+    setInterval(async () => {
+      const now = performance.now();
+      const dt = Math.min((now - previousTick) / 1000, .08);
+      previousTick = now;
+      if (done || busy || spinning || !model || !api || !home || !isWalking()) return;
+      busy = true;
+      try {
+        const len = Math.hypot(axis.x,axis.y);
+        const speed = MOVE_SPEED * Math.min(1,len);
+        const sx = axis.x / len, sz = axis.y / len;
+        const baseYaw = initialRotation[1] || 0;
+        const c = Math.cos(baseYaw), s = Math.sin(baseYaw);
+        const dx = sx*c + sz*s, dz = -sx*s + sz*c;
+        const old = await api.getPosition(model);
+        progress(old); if(done||!isWalking())return;
+        const walls = editing ? [] : mapped.length ? mapped : detected;
+        const [x,z] = moveAlongWalls(old[0],old[2],dx*speed*dt,dz*speed*dt,walls);
+        await api.setPosition(model, x, home[1], z);
+        const heading = baseYaw + Math.atan2(sx,sz) + FORWARD_OFFSET;
+        await api.setRotation(model, initialRotation[0], heading, initialRotation[2], initialRotation[3] || 'XYZ');
+      } catch (error) {
+        console.error('[Rampanau] Movement error:',error);
+        status('Movement error — inspect the Playground console');
+      } finally { busy = false; }
+    }, 50);
+  
+}</script></body></html>
