@@ -29,11 +29,7 @@
 </head>
 <body>
   <!-- The Playground replaces this placeholder using the Scene ID at the top of its editor. -->
-  <iframe
-  id="kivicubeScene"
-  scene-id="bgn18m3RNSjk1CVOgh2aHoIdPDNQ5Vyl">
-</iframe>
-
+  <iframe id="kivicubeScene" scene-id="__PLAYGROUND_SCENE_ID__"></iframe>
   <div id="status" role="status">Open your scene and scan the Rampanau card</div>
   <div id="controls">
     <div id="stick" aria-label="Drag to move Rampanau character" role="group">
@@ -50,7 +46,7 @@
     const WALK = 'Rampanau_Walk_Loop';
     const IDLE = 'Balance_Idle';
     const TWIRL = 'Rampanau_Twirl_360';
-    const MOVE_SPEED = 0.75;       // Scene units per second. Increase for faster walking.
+    const MOVE_SPEED = 3;       // Scene units per second. Increase for faster walking.
     const MAX_DISTANCE = 1.25;     // Max radius from starting position. Keeps boy near target.
     const FORWARD_OFFSET = 0;     // Set to Math.PI if model faces backwards.
     // =========================================
@@ -209,7 +205,7 @@
       try {
         const len = Math.hypot(axis.x,axis.y);
         const speed = MOVE_SPEED * Math.min(1,len);
-        const sx = axis.x / len, sz = -axis.y / len;
+        const sx = axis.x / len, sz = axis.y / len;
         const baseYaw = initialRotation[1] || 0;
         const c = Math.cos(baseYaw), s = Math.sin(baseYaw);
         const dx = sx*c + sz*s, dz = -sx*s + sz*c;
