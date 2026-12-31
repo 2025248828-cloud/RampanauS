@@ -8,7 +8,7 @@
 :root{--ink:#103f34;--paper:#fff5d8;--sun:#ffca4f}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);font:16px system-ui,sans-serif;color:var(--ink);overscroll-behavior:none}
 body{user-select:none;-webkit-user-select:none}
-#stage,iframe{position:absolute;inset:0;width:100%;height:100%;border:none}#stage{touch-action:none;cursor:grab;outline:none}#stage:active{cursor:grabbing}
+#stage,iframe,#cameraSlot video{position:absolute;inset:0;width:100%;height:100%;border:none}#cameraSlot video{object-fit:cover}#stage{touch-action:none;cursor:grab;outline:none}#stage:active{cursor:grabbing}
 [hidden]{display:none!important}
 header{position:absolute;top:max(env(safe-area-inset-top),16px);left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:7px;pointer-events:none}
 h1{margin:0;font:900 clamp(25px,4.2vw,43px)/1 Georgia,serif;letter-spacing:-.055em}
@@ -38,7 +38,7 @@ body.camera .brand,body.camera #progress{background:var(--paper);padding:7px 13p
 <canvas hidden id="stage" tabindex="0" aria-label="Rampanau river crossing. Drag right to place a stilt. Use arrow keys to aim and space to land."></canvas>
 <header><div class="brand"><h1>Rampanau</h1><small>River crossing</small></div>
 <div class="tools">
-<button id="mode" class="dark"><svg viewBox="0 0 24 24"><path d="M8 6l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12" r="4"/></svg><span id="modeName">Retry AR</span></button>
+<button id="mode" class="dark"><svg viewBox="0 0 24 24"><path d="M8 6l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12" r="4"/></svg><span id="modeName">Scan again</span></button>
 <button id="about" class="round" aria-label="About Rampanau and controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/></svg></button>
 <button id="reset" class="round" aria-label="Restart crossing"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
 </div></header>
@@ -345,12 +345,37 @@ function getPlugin(){
  script.onerror=reject;document.head.append(script)
  })
 }
+let stream=null;
+function stopCamera(){
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ $('cameraSlot').querySelector('video')?.remove();
+}
+function closeKivicube(){
+ if(!frame)return;
+ const old=frame;frame=null;try{window.kivicubeIframePlugin?.destroyKivicubeScene(old)}catch{}old.remove();
+}
+// The card only needs to be seen once: close Kivicube and show the plain camera behind the game.
+async function startGame(id){
+ tracked=true;closeKivicube();
+ canvas.hidden=false;canvas.focus({preventScroll:true});$('progress').hidden=false;$('scan').hidden=true;hint();
+ try{
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;
+  const v=document.createElement('video');v.muted=true;v.autoplay=true;v.playsInline=true;v.srcObject=s;
+  $('cameraSlot').appendChild(v);v.play().catch(()=>{});
+ }catch{
+  // No camera: keep playing with the drawn river scenery.
+  if(id===token){ar=false;document.body.classList.remove('camera')}
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)$('cameraSlot').querySelector('video')?.play().catch(()=>{})});
 async function scan(){
  if(!window.isSecureContext||location.protocol==='file:'){
  showScan('Open the hosted HTTPS game on your phone to use AR.');return}
  const id=++token;ar=true;tracked=false;cancel();
- if(frame){const old=frame;frame=null;try{window.kivicubeIframePlugin?.destroyKivicubeScene(old)}catch{}old.remove();}document.body.classList.add('camera');
- canvas.hidden=true;$('hint').textContent='';$('progress').hidden=true;$('modeName').textContent='Retry AR';showScan('Opening Kivicube…');
+ closeKivicube();document.body.classList.add('camera');
+ canvas.hidden=true;$('hint').textContent='';$('progress').hidden=true;$('modeName').textContent='Scan again';stopCamera();showScan('Opening Kivicube…');
  try{
  const api=await getPlugin();if(token!==id)return;
  const f=frame=document.createElement('iframe');f.title='Kivicube Rampanau image tracking';f.allow='camera; autoplay; fullscreen; gyroscope; accelerometer; xr-spatial-tracking';
@@ -358,8 +383,7 @@ async function scan(){
  const on=(name,fn)=>f.addEventListener(name,e=>{if(id===token)fn(e)});
  on('ready',()=>{if(!tracked)showScan('Tap Start, then aim at the card.')});
  on('sceneStart',()=>{if(!tracked)showScan('Keep the whole Rampanau card in view.')});
- on('tracked',()=>{tracked=true;canvas.hidden=false;canvas.focus({preventScroll:true});$('progress').hidden=false;$('scan').hidden=true;hint()});
- on('lostTrack',()=>{tracked=false;cancel();canvas.hidden=true;$('progress').hidden=true;$('hint').textContent='';showScan('Paused • Point back at the Rampanau card.')});
+ on('tracked',()=>{if(!tracked)startGame(id)});
  on('error',()=>{if(!tracked)showScan('AR unavailable. Check camera permission and the Scene ID, or tap Retry AR.')});
  await api.openKivicubeScene(f,{sceneId:SCENE_ID,cameraPosition:'back',hideTakePhoto:true});
  }catch(err){if(id===token)showScan('Could not open Kivicube. Tap Retry AR to try again.')}
